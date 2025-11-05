@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RyukiroX — Personal</title>
+  <meta name="description" content="RyukiroX — Moderator • Ambassador • Content Writer • Community Manager" />
+  <style>
+    /* Mobile-first dark anime theme */
+    :root{
+      --bg-dark: #050507;
+      --card: rgba(10,12,14,0.75);
+      --glass: rgba(255,255,255,0.03);
+      --muted: #a8b3bd;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --radius: 14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:var(--bg-dark);color:#e9f3ff;-webkit-font-smoothing:antialiased}
+    /* background image */
+    .bg{
+      position:fixed;inset:0;z-index:-2;
+      background: #000 url('anime-bg.jpg') center/cover no-repeat;
+      filter: saturate(.9) contrast(1.05) brightness(.45);
+    }
+    .bg::after{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,0.55), rgba(2,4,10,0.85));
+    }
+
+    .wrap{max-width:920px;margin:18px auto;padding:18px}
+    header{display:flex;gap:12px;align-items:center}
+    .avatar{
+      width:82px;height:82px;border-radius:12px;flex-shrink:0;
+      background: linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center; overflow:hidden;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.04)
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    .title{line-height:1}
+    h1{margin:0;font-size:20px;letter-spacing:.6px}
+    .subtitle{margin-top:4px;color:var(--muted);font-size:13px}
+
+    nav{margin-left:auto}
+    nav a{color:var(--muted);text-decoration:none;margin-left:12px;font-size:13px}
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:14px;margin-top:14px;border:1px solid rgba(255,255,255,0.03);
+      backdrop-filter: blur(6px);
+    }
+
+    /* Intro area */
+    .intro{
+      display:flex;gap:12px;align-items:flex-start;
+      padding:8px;
+    }
+    .intro .left{flex:1}
+    .intro .right{width:110px;min-width:110px}
+
+    .bio{color:var(--muted);line-height:1.5;font-size:15px;margin-top:6px}
+    .roles{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .role-pill{
+      background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:6px 10px;border-radius:999px;font-size:12px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)
+    }
+
+    /* Experience */
+    .experience{margin-top:12px}
+    .exp-item{display:flex;gap:12px;padding:10px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);margin-top:10px}
+    .exp-date{min-width:80px;color:var(--muted);font-size:13px}
+    .exp-desc h3{margin:0;font-size:15px}
+    .exp-desc p{margin:6px 0;color:var(--muted);font-size:14px;line-height:1.4}
+
+    /* Contact area */
+    .contact-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+    .contact-row{display:flex;gap:10px;align-items:center}
+    .contact-icon{width:44px;height:44px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.02)}
+    .contact-text{font-size:14px;color:var(--muted)}
+    .contact-text a{color:inherit;text-decoration:none;font-weight:600}
+
+    .socials{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .social{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.02);font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    .btn{display:inline-block;padding:10px 14px;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#061020;font-weight:700;text-decoration:none}
+
+    footer{margin:18px 0;text-align:center;color:var(--muted);font-size:13px;}
+
+    /* small screen tweaks */
+    @media(min-width:700px){
+      .intro{display:grid;grid-template-columns:1fr 220px}
+      .contact-grid{grid-template-columns:1fr 320px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="avatar" aria-hidden="false" title="RyukiroX">
+        <!-- Put the same anime image file as avatar (anime-bg.jpg) OR create a separate avatar file named avatar.jpg -->
+        <img src="anime-bg.jpg" alt="RyukiroX avatar" />
+      </div>
+
+      <div class="title">
+        <h1>RyukiroX</h1>
+        <div class="subtitle">Moderator · Ambassador · Content Writer · Community Manager</div>
+      </div>
+
+      <nav>
+        <a href="#intro">Intro</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <!-- INTRO -->
+    <section id="intro" class="card intro" aria-labelledby="intro-heading">
+      <div class="left">
+        <h2 id="intro-heading" style="margin:0;font-size:16px">Introduction</h2>
+        <p class="bio" id="bio">
+          Salaam — Main <strong>RyukiroX</strong>. Moderator, Ambassador, Content Writer, aur Community Manager hoon.
+          Main community ko manage karta hoon, content likhta hoon, aur events & engagement lead karta hoon.
+        </p>
+
+        <div class="roles" aria-hidden="false">
+          <div class="role-pill">Moderator</div>
+          <div class="role-pill">Ambassador</div>
+          <div class="role-pill">Content Writer</div>
+          <div class="role-pill">Community Manager</div>
+        </div>
+
+        <!-- quick CTA -->
+        <div style="margin-top:12px">
+          <a class="btn" href="#contact">Contact RyukiroX</a>
+        </div>
+      </div>
+
+      <aside class="right">
+        <div style="padding:10px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)">
+          <div style="font-size:13px;color:var(--muted)">Location</div>
+          <div style="font-weight:700;margin-top:6px">Pakistan</div>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.03);margin:10px 0">
+
+          <div style="font-size:13px;color:var(--muted)">Email</div>
+          <div style="font-weight:700;margin-top:6px"><a href="mailto:abdulnaveedjaffar@gmail.com" style="color:inherit;text-decoration:none">abdulnaveedjaffar@gmail.com</a></div>
+
+          <div style="margin-top:8px;font-size:13px;color:var(--muted)">Phone</div>
+          <div style="font-weight:700;margin-top:6px"><a href="tel:+923128501255" style="color:inherit;text-decoration:none">+92 312 8501255</a></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="card experience" aria-labelledby="exp-heading">
+      <h2 id="exp-heading" style="margin:0;font-size:16px">Experience</h2>
+
+      <div class="exp-item">
+        <div class="exp-date">2024 — Present</div>
+        <div class="exp-desc">
+          <h3>Moderator & Community Lead</h3>
+          <p>Managing community moderation, rules enforcement, and engagement strategies. Hosted events and led onboarding for new members.</p>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2022 — 2024</div>
+        <div class="exp-desc">
+          <h3>Content Writer & Ambassador</h3>
+          <p>Produced content and guides for community growth. Represented communities in partnerships and outreach programs.</p>
+        </div>
+      </div>
+
+      <p style="margin-top:8px;color:var(--muted);font-size:13px">Tip: Edit these entries with exact names, dates, and achievements if you want.</p>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="card" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" style="margin:0;font-size:16px">Contact</h2>
+
+      <div class="contact-grid">
+        <div>
+          <p style="color:var(--muted);margin-top:6px">Want to collaborate, invite me to moderate, or need content? Reach out using the links below.</p>
+
+          <div class="contact-row" style="margin-top:8px">
+            <div class="contact-icon">📧</div>
+            <div class="contact-text"><a href="mailto:abdulnaveedjaffar@gmail.com">abdulnaveedjaffar@gmail.com</a></div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-icon">📞</div>
+            <div class="contact-text"><a href="tel:+923128501255">+92 312 8501255</a></div>
+          </div>
+
+          <div class="socials" aria-label="social links">
+            <!-- All usernames use RyukiroX -->
+            <a class="social" href="https://twitter.com/RyukiroX" target="_blank" rel="noreferrer">Twitter • @RyukiroX</a>
+            <a class="social" href="https://instagram.com/RyukiroX" target="_blank" rel="noreferrer">Instagram • @RyukiroX</a>
+            <a class="social" href="https://youtube.com/@RyukiroX" target="_blank" rel="noreferrer">YouTube • RyukiroX</a>
+            <a class="social" href="https://discord.com/users/RyukiroX" target="_blank" rel="noreferrer">Discord • RyukiroX</a>
+            <a class="social" href="https://www.linkedin.com/in/RyukiroX" target="_blank" rel="noreferrer">LinkedIn • RyukiroX</a>
+          </div>
+        </div>
+
+        <aside style="padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02)">
+          <div style="font-size:13px;color:var(--muted)">Availability</div>
+          <div style="font-weight:700;margin-top:6px">Open for moderation, collaborations & content work</div>
+
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,0.03);margin:10px 0">
+
+          <div style="font-size:13px;color:var(--muted)">Quick message</div>
+          <div style="margin-top:8px">
+            <a class="btn" href="mailto:abdulnaveedjaffar@gmail.com?subject=Contact%20from%20Website%20RyukiroX">Email RyukiroX</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> RyukiroX — Built with anime vibes. Save & host to make it public.
+    </footer>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: quick personalization prompt when opening on your device
+    // (You can remove this block if you don't want prompts.)
+    (function quickReplace(){
+      try{
+        if(location.hash === '#edit'){ // open with index.html#edit to quickly edit
+          const newName = prompt('Your display name:', 'RyukiroX') || 'RyukiroX';
+          document.querySelector('h1').textContent = newName;
+          document.title = newName + ' — Personal';
+          const bio = prompt('Short bio:', document.getElementById('bio').textContent) || document.getElementById('bio').textContent;
+          document.getElementById('bio').textContent = bio;
+          alert('Placeholders updated. Save the file to keep changes.');
+        }
+      }catch(e){console.warn(e)}
+    })();
+  </script>
+</body>
+          </html>
